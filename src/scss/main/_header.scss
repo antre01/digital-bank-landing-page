@@ -1,0 +1,212 @@
+@use "../variables/" as v;
+
+.overlay {
+  display: none;
+
+  @include v.breakpoint(medium) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    background: linear-gradient(
+      to bottom,
+      hsla(0, 0%, 0%, 0.7),
+      hsla(0, 0%, 0%, 0.1)
+    );
+    z-index: 9;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  background-color: var(--White);
+  padding: 1.25rem 9rem;
+  z-index: 10;
+
+  @include v.breakpoint(large) {
+    padding-inline: 6rem;
+  }
+
+  @include v.breakpoint(medium) {
+    padding-inline: 5rem;
+  } 
+
+  @include v.breakpoint(small) {
+    padding: 1.5rem 1.75rem;
+  }
+
+  .header-wrapper {
+    position: relative;
+    max-width: 100rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    img {
+      cursor: pointer;
+
+      @include v.breakpoint(small) {
+        height: 1.5rem;
+      }
+    }
+
+    nav {
+      width: 100%;
+
+      ul {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+
+        @include v.breakpoint(medium) {
+          position: fixed;
+          top: -100%;
+          left: 5rem;
+          right: 5rem;
+          flex-direction: column;
+          gap: 1.5rem;
+          background: var(--White);
+          border-radius: 0.5rem;
+          padding: 2rem;
+          transition: all 0.3s ease-in-out;
+
+          &.open {
+            top: 6rem;
+            z-index: 10;
+          }
+        }
+
+        @include v.breakpoint(small) {
+          left: 1.5rem;
+          right: 1.5rem;
+        }
+
+        li {
+          position: relative;
+
+          &::after {
+            content: "";
+            position: absolute;
+            top: 46px;
+            left: 0;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(
+              to top right,
+              var(--Blue),
+              var(--Green)
+            );
+            transition: all 0.3s ease-in-out;
+
+            @include v.breakpoint(small) {
+              content: none;
+            }
+          }
+
+          &:hover::after {
+            width: 100%;
+          }
+
+          &:hover a {
+            color: var(--Grayish-Blue);
+          }
+
+          a {
+            @include v.breakpoint(medium) {
+              font-size: 1rem;
+              color: var(--Grayish-Blue);
+            }
+          }
+        }
+      }
+    }
+
+    .request-btn {
+      @include v.breakpoint(small) {
+        display: none;
+      }
+    }
+
+    .menu-btn {
+      min-height: 24px;
+      max-width: 36.65px;
+      min-width: 20.46px;
+      width: 100%;
+      display: none;
+      background: none;
+      padding: 0;
+      border-radius: 0;
+      align-items: center;
+      justify-content: flex-end;
+
+      @include v.breakpoint(medium) {
+        display: flex;
+        margin-left: 1.5rem;
+      }
+
+      @include v.breakpoint(small) {
+        margin-left: 0;
+      }
+
+      &::before {
+        content: none;
+      }
+
+      img {
+        position: absolute;
+        right: 0;
+        top: 0;
+        transition: all 0.3s ease-in-out;
+
+        @include v.breakpoint(medium) {
+          height: 24px;
+        }
+      }
+
+      .hamburger {
+        position: absolute;
+        left: 0;
+        transform: rotate(0deg) scale(0.7);
+        opacity: 1;
+
+        &.hide {
+          transform: rotate(90deg) scale(0);
+          opacity: 0;
+        }
+      }
+      .close {
+        position: absolute;
+        right: 0;
+        transform: rotate(-90deg) scale(0);
+        opacity: 0;
+
+        &.show {
+          transform: rotate(0deg) scale(0.9);
+          opacity: 1;
+        }
+      }
+      &.active img {
+        transform: rotate(90deg) scale(1);
+      }
+    }
+  }
+}

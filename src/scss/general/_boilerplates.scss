@@ -1,0 +1,37 @@
+@use '../variables/' as v;
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Public Sans", Arial, Helvetica, sans-serif;
+}
+
+body {
+  position: relative;
+  height: 100vh;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-image: url("/image-mockups.png");
+    background-repeat: no-repeat;
+    background-position: right clamp(-125px, -10vw, 0px) top
+      clamp(-80px, -10vh, -50px);
+    background-size: clamp(200px, 55vw, 740px);
+    pointer-events: none;
+    z-index: 2;
+
+    @include v.breakpoint(small) {
+      background-position: center top -62px;
+      background-size: 100%;
+    }
+  }
+}
